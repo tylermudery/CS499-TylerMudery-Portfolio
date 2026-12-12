@@ -40,7 +40,7 @@ My coursework taught me to consider maintainability alongside functionality. In 
 
 Working with algorithms helped me evaluate efficiency rather than assume that a working solution was an effective one. My nearest-location enhancement combines Haversine distance calculations with a bounded heap to identify nearby records without sorting every candidate. Through correctness tests and benchmarks, I examined trade-offs involving processing time, memory use, and implementation complexity. This work strengthened my ability to distinguish an algorithm’s expected behavior from performance demonstrated under specific test conditions.
 
-Database work strengthened my understanding of how application behavior depends on data access decisions. I implemented pagination, sorting, aggregation, indexing, and access controls. Performance evaluation taught me to distinguish improvements in individual queries from improvements in the entire application. My instructor specifically recognized this distinction and recommended exploring cursor-based pagination to address the limitations of large offsets.
+Database work strengthened my understanding of how application behavior depends on data access decisions. I implemented pagination, sorting, aggregation, indexing, and access controls. In the documented index comparison using 10,000 records, the first-page All Animals query examined six documents after indexing, compared with 10,000 before indexing. This demonstrates reduced document scanning for that query, not a measured improvement in overall dashboard response time. My instructor recognized the importance of this distinction and recommended exploring cursor-based pagination to address the limitations of large offsets.
 
 These lessons transfer to network administration because meaningful troubleshooting requires identifying the actual bottleneck and measuring the effect of a change. A successful adjustment to one component does not automatically prove that the entire system has improved.
 
@@ -62,101 +62,51 @@ Evidence for Course Outcome 1, which concerns building collaborative environment
 
 This portfolio represents my progress toward becoming a network administrator who investigates problems carefully, explains decisions clearly, and maintains systems with reliability and security in mind. It also identifies areas where I need continued practice. I view that combination of demonstrated skills and honest reflection as an important foundation for professional growth.
 
-## Software Design and Engineering
+[Download the Professional Self-Assessment](./documents/professional-self-assessment.docx)
 
-The software design portion of this portfolio focuses on the organization and maintainability of the dashboard. Separating responsibilities such as configuration, database access, application logic, layout, and callbacks makes it easier to understand how an application works and where changes belong.
-
-This work strengthened my understanding of modular design. A change to one part of an application should not require unnecessary changes throughout the entire project. Clear boundaries between components can make troubleshooting more focused and support more effective testing.
-
-I also developed a greater appreciation for error handling and configuration management. Reliable applications need to account for unsuccessful operations and avoid exposing sensitive configuration details. These considerations connect directly to the operational responsibilities of IT professionals.
-
-## Algorithms and Data Structures
-
-The algorithms enhancement examines location-based searching through Haversine distance calculations and a bounded-heap approach to selecting nearby results.
-
-This work helped me connect algorithm selection with practical application requirements. The appropriate approach depends on factors such as the amount of data, the number of results needed, memory use, and the operations performed during a search.
-
-Correctness and performance must be evaluated separately. A fast result is not useful if it is incorrect, and a correct algorithm may still require improvement as the dataset grows. Tests and benchmarks provide evidence for evaluating these concerns, while complexity analysis helps explain expected behavior beyond an individual test run.
-
-This enhancement also reinforced the importance of stating performance claims carefully. Measurements describe a particular test environment, while complexity analysis describes how resource requirements are expected to change as inputs grow.
-
-## Databases and Data Management
-
-The database enhancement focuses on how the dashboard retrieves and presents information. Topics include server-side pagination, sorting, aggregation, indexing, and access controls.
-
-This work helped me understand that application performance depends partly on how effectively the database is used. Retrieving only the information needed for a particular view can reduce unnecessary processing and data transfer. Index selection should reflect actual query patterns rather than assumptions about what might improve performance.
-
-Database design also involves trade-offs. For example, pagination techniques may behave differently as users move farther into a dataset. Recognizing these limitations is important when documenting a solution and identifying opportunities for future improvements.
-
-These concepts are relevant to network administration because databases and applications depend on reliable connectivity, appropriate permissions, secure configuration, and effective monitoring.
-
-## Security and Professional Responsibility
-
-Security is a responsibility across the entire application rather than a feature added at the end. Configuration files, database connections, user permissions, error messages, and published source code can all affect the security of a system.
-
-My approach to this portfolio emphasizes protecting credentials, avoiding sensitive information in public files, and considering whether access is appropriate for the task being performed. Authentication and authorization also need verification; describing a security control is not the same as demonstrating that it works correctly.
-
-Professional responsibility includes presenting evidence honestly. I aim to distinguish between implemented functionality, tested behavior, known limitations, and proposed future work. This helps readers understand what the portfolio demonstrates without overstating its results.
-
-## Connecting the Enhancements
-
-The three enhancement areas are closely related. Software organization affects how easily algorithms and database operations can be tested. Algorithm choices influence application performance. Database queries and indexes affect how efficiently information reaches the dashboard.
-
-Together, these areas show why technical decisions should be evaluated within the larger system. Improving one component is most valuable when the change also supports reliability, maintainability, and the needs of the user.
-
-## Career Goals and Continued Development
-
-My goal is to apply this foundation in a network administration role. Although this portfolio centers on a software application, the underlying practices are relevant to managing IT systems: understanding dependencies, troubleshooting systematically, documenting changes, protecting access, and validating results.
-
-I plan to continue developing my knowledge of networking, operating systems, automation, and security. The capstone has reinforced the importance of continuous learning and of using evidence, rather than assumptions, to evaluate technical solutions.
+---
 
 ## Code Review
 
-This retrospective code review examines the original CS 340 Grazioso
-Salvare dashboard and its supporting CRUD module. It explains the original
-functionality, identifies opportunities for improvement, and discusses
-the enhancement plan across software design and engineering, algorithms
-and data structures, and databases.
+This retrospective code review was recorded after the enhancement work. It examines the original CS 340 Grazioso Salvare dashboard and its supporting CRUD module, explains the original functionality, identifies opportunities for improvement, and discusses the enhancement plan across software design and engineering, algorithms and data structures, and databases.
 
 [Watch the Code Review Video](./code%20review.mp4)
 
----
-
-# Explore the Portfolio
-
-## Software Design and Engineering
-
-This enhancement focuses on application structure, separation of responsibilities, maintainability, error handling, and testing.
-
-[Read the software design enhancement](software-design.html)
-
-[Download the software design narrative](documents/software-design-narrative.docx)
-
-## Algorithms and Data Structures
-
-This enhancement examines Haversine distance calculations, bounded-heap nearest-location searching, correctness, performance, and algorithmic trade-offs.
-
-[Read the algorithms enhancement](algorithms.html)
-
-[Download the algorithms narrative](documents/algorithms-narrative.docx)
-
-## Databases
-
-This enhancement examines pagination, sorting, aggregation, indexing, access controls, and database performance considerations.
-
-[Read the databases enhancement](databases.html)
-
-[Download the databases narrative](documents/databases-narrative.docx)
+Depending on your browser, the video may open for playback or download.
 
 ---
 
-# Source Code and Documents
+## Explore the Portfolio
 
-- [View original source code](https://github.com/tylermudery/CS499-TylerMudery-Portfolio/tree/main/original)
-- [View enhanced source code](https://github.com/tylermudery/CS499-TylerMudery-Portfolio/tree/main/enhanced)
-- [Download my professional self-assessment](documents/professional-self-assessment.docx)
-- [View the GitHub repository](https://github.com/tylermudery/CS499-TylerMudery-Portfolio)
+### Software Design and Engineering
 
-The original and enhanced source-code folders allow readers to compare the starting artifact with the final capstone work. The enhancement pages provide explanations, reflections, and supporting evidence.
+My coursework taught me to consider maintainability alongside functionality. In my dashboard enhancement, I separated configuration, database access, services, layout, and callbacks into clearer components. My instructor recognized these improvements and the 19 automated tests included in the initial software engineering enhancement. As the algorithms and database enhancements were added, the final automated suite expanded to 70 passing tests. This experience reinforced the value of modular design and error handling while also showing me that isolated tests do not replace database integration and browser testing.
 
-**Application hosting note:** This website presents the portfolio documentation and source-code links. GitHub Pages does not run the Python dashboard or its MongoDB database.
+[Read the Software Design and Engineering Narrative](./software-design.html)
+
+### Algorithms and Data Structures
+
+This enhancement adds nearest-location searching using Haversine distance calculations and a bounded heap. Correctness tests and benchmarks examine the approach and its trade-offs.
+
+[Read the Algorithms and Data Structures Narrative](./algorithms.html)
+
+### Databases
+
+This enhancement addresses database access through pagination, sorting, aggregation, indexing, and access controls. Its evaluation distinguishes query-level improvements from overall application performance.
+
+[Read the Databases Narrative](./databases.html)
+
+---
+
+## Artifacts and Documents
+
+The original CS 340 artifact and enhanced source code are available in the GitHub repository. The documents folder contains the written portfolio materials.
+
+- [View the Original Artifact](https://github.com/tylermudery/CS499-TylerMudery-Portfolio/tree/main/original)
+- [View the Enhanced Source Code](https://github.com/tylermudery/CS499-TylerMudery-Portfolio/tree/main/enhanced)
+- [Browse Portfolio Documents](https://github.com/tylermudery/CS499-TylerMudery-Portfolio/tree/main/documents)
+- [View the Full GitHub Repository](https://github.com/tylermudery/CS499-TylerMudery-Portfolio)
+
+### Running the Dashboard
+
+GitHub Pages hosts the portfolio pages and downloadable files; it does not run the Python dashboard or MongoDB database. Running the application requires a compatible Python environment, the required dependencies, and a configured MongoDB instance. Consult the project documentation in the repository for setup details.
