@@ -16,21 +16,51 @@ My career goal is to become a network administrator. The work presented here con
 
 # Professional Self-Assessment
 
-## Introduction
+My experience in the Computer Science program has strengthened my ability to approach technical problems systematically, develop maintainable solutions, and verify that systems behave as intended. Building my ePortfolio has helped me connect these skills to my professional goal of becoming a network administrator. Although my selected artifact focuses on application development and databases, the underlying responsibilities closely relate to network administration: managing configuration, controlling access, diagnosing failures, evaluating performance, and documenting technical decisions. I want to bring a security-conscious, evidence-based approach to maintaining reliable systems.
 
-My computer science education has helped me develop a more systematic approach to solving technical problems. I have learned to examine requirements, break larger problems into manageable tasks, evaluate possible solutions, and communicate the reasoning behind technical decisions.
+## Professional Growth Through Coursework
 
-The CS 499 capstone provided an opportunity to revisit an existing application and evaluate it from several perspectives. Rather than treating a working program as a finished product, I considered how its organization, algorithms, and database interactions could be improved. This process helped me recognize that software quality depends on more than functionality. Maintainability, efficiency, security, and clear documentation also influence whether a solution can be supported over time.
+Throughout the program, I gained experience translating requirements into software that addresses user needs. Outside my portfolio artifact, I developed a weight-tracking application that allows users to record their weight, set goals, and receive text notifications when they reach those goals. Setting up the SMS notifications was a particular challenge. This feature helped me recognize that an application’s reliability depends not only on its main functionality but also on whether supporting features work as intended. It reinforced the importance of investigating configuration and integration issues rather than assuming that every problem comes from the same part of the application.
 
-This portfolio uses the Grazioso Salvare dashboard, originally developed in CS 340, to demonstrate that growth. The three enhancement areas provide different views of the same application and show how decisions in one area can affect the others.
+In CS 465, Full Stack Development, I am building a travel website. The course involves developing a full-stack application, creating a database, and writing the code that connects the application to that database. This ongoing project is broadening my understanding of how an application’s interface, server-side behavior, and data storage work together. It also provides another perspective on troubleshooting: a problem visible to the user may originate in a different layer of the system.
 
-## Professional Growth and Technical Communication
+Together, these projects have helped me look beyond individual functions and consider the dependencies that support an application. This perspective is relevant to network administration, where reliable services depend on correctly configured components working together.
 
-One important area of growth has been my ability to explain technical work. Writing enhancement narratives requires more than listing changes. It requires explaining the original problem, the reasons for a chosen approach, the evidence used to evaluate it, and any limitations that remain.
+## Technical Communication and Feedback
 
-These communication skills are relevant to my goal of becoming a network administrator. Technical professionals must document configurations, explain troubleshooting steps, communicate risks, and make information understandable to people with different levels of technical experience.
+Developing this portfolio strengthened my ability to explain technical decisions to different audiences. My enhancement narratives communicate what changed, why those changes mattered, and how I evaluated the results. For technical readers, I provide implementation details and testing evidence. For less technical readers, I explain practical benefits, such as clearer organization, more useful search results, and stronger access controls. My code review video provides an additional way to communicate the original application’s behavior and the reasoning behind the enhancement plan.
 
-Instructor feedback also reinforced the importance of reviewing work critically. Feedback provides an opportunity to identify gaps, clarify claims, and distinguish between a completed improvement and a recommendation for future development.
+Instructor feedback has been my primary source of external review. It has helped me recognize strengths, identify limitations, and consider alternatives that I might otherwise overlook. For example, feedback on my algorithms enhancement identified opportunities to improve the explanation of computational complexity and discuss database-level geospatial indexing. Feedback on the database enhancement encouraged further consideration of cursor-based pagination.
+
+These experiences have reinforced the importance of listening carefully, explaining technical reasoning, and acknowledging where a solution can improve. However, receiving instructor feedback is not equivalent to working on a development team. Building experience with shared responsibilities and collaborative decision-making remains a professional growth goal.
+
+## Software Engineering, Algorithms, and Databases
+
+My coursework taught me to consider maintainability alongside functionality. In my dashboard enhancement, I separated configuration, database access, services, layout, and callbacks into clearer components. My instructor recognized these improvements and the 19 automated tests included in that enhancement. This experience reinforced the value of modular design and error handling while also showing me that isolated tests do not replace database integration and browser testing.
+
+Working with algorithms helped me evaluate efficiency rather than assume that a working solution was an effective one. My nearest-location enhancement combines Haversine distance calculations with a bounded heap to identify nearby records without sorting every candidate. Through correctness tests and benchmarks, I examined trade-offs involving processing time, memory use, and implementation complexity. This work strengthened my ability to distinguish an algorithm’s expected behavior from performance demonstrated under specific test conditions.
+
+Database work strengthened my understanding of how application behavior depends on data access decisions. I implemented pagination, sorting, aggregation, indexing, and access controls. Performance evaluation taught me to distinguish improvements in individual queries from improvements in the entire application. My instructor specifically recognized this distinction and recommended exploring cursor-based pagination to address the limitations of large offsets.
+
+These lessons transfer to network administration because meaningful troubleshooting requires identifying the actual bottleneck and measuring the effect of a change. A successful adjustment to one component does not automatically prove that the entire system has improved.
+
+## Security and Professional Values
+
+Security is central to how I want to approach my career. Configuring MongoDB authorization and checking access behavior reinforced that a security setting is not sufficient evidence of protection; its enforcement must be tested. I also learned that configuration errors can affect both availability and security. These experiences support my interest in access management, dependable infrastructure, and careful verification.
+
+The portfolio process also strengthened my commitment to making claims that match the available evidence. Rather than treating an enhancement as finished simply because it works, I now place greater importance on documenting constraints, identifying future improvements, and explaining what testing does and does not establish.
+
+For a network administrator, this approach supports responsible maintenance decisions. Changes should be deliberate, access should match operational needs, and documentation should help others understand the system and its limitations.
+
+## Portfolio Overview and Course Outcomes
+
+My portfolio presents the Grazioso Salvare dashboard as one connected artifact enhanced across software design and engineering, algorithms and data structures, and databases. Together, these enhancements demonstrate how maintainability, efficiency, and security contribute to a dependable system.
+
+The written narratives and code review support Course Outcome 2 through professional communication. The nearest-location search and its evaluation support Course Outcome 3 through algorithmic problem-solving and consideration of trade-offs. The implementation, testing, and database work support Course Outcome 4 through the use of computing tools and practices to address a practical problem. Authorization, access controls, validation, and configuration decisions support Course Outcome 5 through a security mindset.
+
+Evidence for Course Outcome 1, which concerns building collaborative environments, remains less developed. My documentation can support shared understanding, and responding to instructor feedback has helped me practice evaluating outside perspectives. However, these activities do not independently demonstrate team collaboration. Recognizing this limitation gives me a clear goal: to gain experience contributing to shared technical work, coordinating responsibilities, and participating in collaborative decisions.
+
+This portfolio represents my progress toward becoming a network administrator who investigates problems carefully, explains decisions clearly, and maintains systems with reliability and security in mind. It also identifies areas where I need continued practice. I view that combination of demonstrated skills and honest reflection as an important foundation for professional growth.
 
 ## Software Design and Engineering
 
