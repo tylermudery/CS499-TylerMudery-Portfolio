@@ -58,7 +58,7 @@ I added a README with setup instructions, testing commands, and known limitation
 
 ## Testing and Results
 
-All **19 automated tests passed** in a clean **Python 3.13** environment.
+All 19 automated tests passed in a clean Python 3.13 environment.
 
 The tests covered:
 
