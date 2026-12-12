@@ -68,7 +68,7 @@ Search inputs are validated before database retrieval, and the result limit is r
 
 ### Automated and Manual Testing
 
-All **46 automated tests passed** in the **Python 3.13** environment.
+All 46 automated tests passed in the Python 3.13 environment.
 
 Manual browser checks also passed for:
 
@@ -95,14 +95,14 @@ The benchmark checked that the heap and sorting methods returned identical recor
 
 ### Selected Benchmark Results
 
-For **100,000 candidates** and a limit of **10 results**:
+For 100,000 candidates and a limit of 10 results:
 
 | Measurement | Bounded Heap | Full Sorting |
 |---|---:|---:|
 | Median execution time | 133.498 milliseconds | 219.755 milliseconds |
 | Peak traced Python memory | Approximately 21.0 KiB | Approximately 49,604.0 KiB |
 
-In this test, the heap took approximately **39% less time**.
+In this test, the heap took approximately 39% less time.
 
 These measurements demonstrate the benefits of bounded selection for this workload, particularly its lower memory requirements.
 
