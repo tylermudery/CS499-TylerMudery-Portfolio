@@ -51,29 +51,10 @@ Comparing the two approaches allowed me to verify correctness and measure the tr
 
 ### Complexity and Storage
 
-For \(n\) candidates and a result limit of \(k\), the heap approach has worst-case time complexity of:
+For n candidates and a result limit of k:
 
-\[
-O\left(n\log(k+1)+k\log(k+1)\right)
-\]
-
-Its additional selection storage is:
-
-\[
-O(k)
-\]
-
-Full sorting has worst-case time complexity of:
-
-\[
-O(n\log n)
-\]
-
-Its additional storage is:
-
-\[
-O(n)
-\]
+- **Bounded heap:** worst-case time complexity of `O(n log(k + 1) + k log(k + 1))`, with `O(k)` additional selection storage.
+- **Full sorting:** worst-case time complexity of `O(n log n)`, with `O(n)` additional storage.
 
 Both approaches still examine every candidate and calculate distances for valid coordinates.
 
