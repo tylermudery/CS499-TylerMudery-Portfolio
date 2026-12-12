@@ -1,0 +1,484 @@
+{
+  "description": "Existing-index baseline. Explain statistics are diagnostic measurements, not end-to-end dashboard latency or a repeated timing benchmark.",
+  "database": "aac",
+  "collection": "animals",
+  "page_size": 6,
+  "existing_indexes": [
+    {
+      "name": "_id_",
+      "keys": [
+        [
+          "_id",
+          1
+        ]
+      ],
+      "unique": false
+    }
+  ],
+  "queries": [
+    {
+      "profile": "reset",
+      "case": "first_page",
+      "matching_count": 10000,
+      "page_current": 0,
+      "skip": 0,
+      "command": {
+        "find": "animals",
+        "filter": {},
+        "sort": {
+          "animal_id": 1,
+          "_id": 1
+        },
+        "skip": 0,
+        "limit": 6,
+        "maxTimeMS": 30000
+      },
+      "returned": 6,
+      "documents_examined": 10000,
+      "keys_examined": 0,
+      "execution_time_ms": 10,
+      "stages": [
+        "COLLSCAN",
+        "SORT"
+      ],
+      "indexes_used": [],
+      "winning_plan": {
+        "isCached": false,
+        "stage": "SORT",
+        "sortPattern": {
+          "animal_id": 1,
+          "_id": 1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 6,
+        "type": "simple",
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "nss": "aac.animals",
+          "direction": "forward"
+        }
+      }
+    },
+    {
+      "profile": "reset",
+      "case": "last_page",
+      "matching_count": 10000,
+      "page_current": 1666,
+      "skip": 9996,
+      "command": {
+        "find": "animals",
+        "filter": {},
+        "sort": {
+          "animal_id": 1,
+          "_id": 1
+        },
+        "skip": 9996,
+        "limit": 6,
+        "maxTimeMS": 30000
+      },
+      "returned": 4,
+      "documents_examined": 10000,
+      "keys_examined": 0,
+      "execution_time_ms": 12,
+      "stages": [
+        "COLLSCAN",
+        "SKIP",
+        "SORT"
+      ],
+      "indexes_used": [],
+      "winning_plan": {
+        "isCached": false,
+        "stage": "SKIP",
+        "skipAmount": 9996,
+        "inputStage": {
+          "stage": "SORT",
+          "sortPattern": {
+            "animal_id": 1,
+            "_id": 1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 10002,
+          "type": "simple",
+          "inputStage": {
+            "stage": "COLLSCAN",
+            "nss": "aac.animals",
+            "direction": "forward"
+          }
+        }
+      }
+    },
+    {
+      "profile": "water",
+      "case": "first_page",
+      "matching_count": 17,
+      "page_current": 0,
+      "skip": 0,
+      "command": {
+        "find": "animals",
+        "filter": {
+          "animal_type": "Dog",
+          "breed": {
+            "$in": [
+              "Labrador Retriever Mix",
+              "Chesapeake Bay Retriever",
+              "Newfoundland"
+            ]
+          },
+          "sex_upon_outcome": "Intact Female",
+          "age_upon_outcome_in_weeks": {
+            "$gte": 26,
+            "$lte": 156
+          }
+        },
+        "sort": {
+          "animal_id": 1,
+          "_id": 1
+        },
+        "skip": 0,
+        "limit": 6,
+        "maxTimeMS": 30000
+      },
+      "returned": 6,
+      "documents_examined": 10000,
+      "keys_examined": 0,
+      "execution_time_ms": 4,
+      "stages": [
+        "COLLSCAN",
+        "SORT"
+      ],
+      "indexes_used": [],
+      "winning_plan": {
+        "isCached": false,
+        "stage": "SORT",
+        "sortPattern": {
+          "animal_id": 1,
+          "_id": 1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 6,
+        "type": "simple",
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "animal_type": {
+                  "$eq": "Dog"
+                }
+              },
+              {
+                "sex_upon_outcome": {
+                  "$eq": "Intact Female"
+                }
+              },
+              {
+                "age_upon_outcome_in_weeks": {
+                  "$lte": 156
+                }
+              },
+              {
+                "age_upon_outcome_in_weeks": {
+                  "$gte": 26
+                }
+              },
+              {
+                "breed": {
+                  "$in": [
+                    "Chesapeake Bay Retriever",
+                    "Labrador Retriever Mix",
+                    "Newfoundland"
+                  ]
+                }
+              }
+            ]
+          },
+          "nss": "aac.animals",
+          "direction": "forward"
+        }
+      }
+    },
+    {
+      "profile": "water",
+      "case": "last_page",
+      "matching_count": 17,
+      "page_current": 2,
+      "skip": 12,
+      "command": {
+        "find": "animals",
+        "filter": {
+          "animal_type": "Dog",
+          "breed": {
+            "$in": [
+              "Labrador Retriever Mix",
+              "Chesapeake Bay Retriever",
+              "Newfoundland"
+            ]
+          },
+          "sex_upon_outcome": "Intact Female",
+          "age_upon_outcome_in_weeks": {
+            "$gte": 26,
+            "$lte": 156
+          }
+        },
+        "sort": {
+          "animal_id": 1,
+          "_id": 1
+        },
+        "skip": 12,
+        "limit": 6,
+        "maxTimeMS": 30000
+      },
+      "returned": 5,
+      "documents_examined": 10000,
+      "keys_examined": 0,
+      "execution_time_ms": 4,
+      "stages": [
+        "COLLSCAN",
+        "SKIP",
+        "SORT"
+      ],
+      "indexes_used": [],
+      "winning_plan": {
+        "isCached": false,
+        "stage": "SKIP",
+        "skipAmount": 12,
+        "inputStage": {
+          "stage": "SORT",
+          "sortPattern": {
+            "animal_id": 1,
+            "_id": 1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 18,
+          "type": "simple",
+          "inputStage": {
+            "stage": "COLLSCAN",
+            "filter": {
+              "$and": [
+                {
+                  "animal_type": {
+                    "$eq": "Dog"
+                  }
+                },
+                {
+                  "sex_upon_outcome": {
+                    "$eq": "Intact Female"
+                  }
+                },
+                {
+                  "age_upon_outcome_in_weeks": {
+                    "$lte": 156
+                  }
+                },
+                {
+                  "age_upon_outcome_in_weeks": {
+                    "$gte": 26
+                  }
+                },
+                {
+                  "breed": {
+                    "$in": [
+                      "Chesapeake Bay Retriever",
+                      "Labrador Retriever Mix",
+                      "Newfoundland"
+                    ]
+                  }
+                }
+              ]
+            },
+            "nss": "aac.animals",
+            "direction": "forward"
+          }
+        }
+      }
+    },
+    {
+      "profile": "mountain",
+      "case": "first_page",
+      "matching_count": 5,
+      "page_current": 0,
+      "skip": 0,
+      "command": {
+        "find": "animals",
+        "filter": {
+          "animal_type": "Dog",
+          "breed": {
+            "$in": [
+              "German Shepherd",
+              "Alaskan Malamute",
+              "Old English Sheepdog",
+              "Siberian Husky",
+              "Rottweiler"
+            ]
+          },
+          "sex_upon_outcome": "Intact Male",
+          "age_upon_outcome_in_weeks": {
+            "$gte": 26,
+            "$lte": 156
+          }
+        },
+        "sort": {
+          "animal_id": 1,
+          "_id": 1
+        },
+        "skip": 0,
+        "limit": 6,
+        "maxTimeMS": 30000
+      },
+      "returned": 5,
+      "documents_examined": 10000,
+      "keys_examined": 0,
+      "execution_time_ms": 3,
+      "stages": [
+        "COLLSCAN",
+        "SORT"
+      ],
+      "indexes_used": [],
+      "winning_plan": {
+        "isCached": false,
+        "stage": "SORT",
+        "sortPattern": {
+          "animal_id": 1,
+          "_id": 1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 6,
+        "type": "simple",
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "animal_type": {
+                  "$eq": "Dog"
+                }
+              },
+              {
+                "sex_upon_outcome": {
+                  "$eq": "Intact Male"
+                }
+              },
+              {
+                "age_upon_outcome_in_weeks": {
+                  "$lte": 156
+                }
+              },
+              {
+                "age_upon_outcome_in_weeks": {
+                  "$gte": 26
+                }
+              },
+              {
+                "breed": {
+                  "$in": [
+                    "Alaskan Malamute",
+                    "German Shepherd",
+                    "Old English Sheepdog",
+                    "Rottweiler",
+                    "Siberian Husky"
+                  ]
+                }
+              }
+            ]
+          },
+          "nss": "aac.animals",
+          "direction": "forward"
+        }
+      }
+    },
+    {
+      "profile": "disaster",
+      "case": "first_page",
+      "matching_count": 4,
+      "page_current": 0,
+      "skip": 0,
+      "command": {
+        "find": "animals",
+        "filter": {
+          "animal_type": "Dog",
+          "breed": {
+            "$in": [
+              "Doberman Pinscher",
+              "German Shepherd",
+              "Golden Retriever",
+              "Bloodhound",
+              "Rottweiler"
+            ]
+          },
+          "sex_upon_outcome": "Intact Male",
+          "age_upon_outcome_in_weeks": {
+            "$gte": 20,
+            "$lte": 300
+          }
+        },
+        "sort": {
+          "animal_id": 1,
+          "_id": 1
+        },
+        "skip": 0,
+        "limit": 6,
+        "maxTimeMS": 30000
+      },
+      "returned": 4,
+      "documents_examined": 10000,
+      "keys_examined": 0,
+      "execution_time_ms": 3,
+      "stages": [
+        "COLLSCAN",
+        "SORT"
+      ],
+      "indexes_used": [],
+      "winning_plan": {
+        "isCached": false,
+        "stage": "SORT",
+        "sortPattern": {
+          "animal_id": 1,
+          "_id": 1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 6,
+        "type": "simple",
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "animal_type": {
+                  "$eq": "Dog"
+                }
+              },
+              {
+                "sex_upon_outcome": {
+                  "$eq": "Intact Male"
+                }
+              },
+              {
+                "age_upon_outcome_in_weeks": {
+                  "$lte": 300
+                }
+              },
+              {
+                "age_upon_outcome_in_weeks": {
+                  "$gte": 20
+                }
+              },
+              {
+                "breed": {
+                  "$in": [
+                    "Bloodhound",
+                    "Doberman Pinscher",
+                    "German Shepherd",
+                    "Golden Retriever",
+                    "Rottweiler"
+                  ]
+                }
+              }
+            ]
+          },
+          "nss": "aac.animals",
+          "direction": "forward"
+        }
+      }
+    }
+  ]
+}
