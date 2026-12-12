@@ -91,6 +91,13 @@ Refer to the setup documentation included with the enhanced project for installa
 
 Database credentials and other secrets should be supplied through local configuration or environment variables and must not be committed to this repository.
 
+## Code Review
+
+[View or download the code review video](./code%20review.mp4)
+
+This retrospective walkthrough reviews the original dashboard and CRUD
+module and discusses the capstone enhancement plan.
+
 ## Author
 
 **Tyler Mudery**  
