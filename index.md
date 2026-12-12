@@ -80,6 +80,16 @@ My goal is to apply this foundation in a network administration role. Although t
 
 I plan to continue developing my knowledge of networking, operating systems, automation, and security. The capstone has reinforced the importance of continuous learning and of using evidence, rather than assumptions, to evaluate technical solutions.
 
+## Code Review
+
+This retrospective code review examines the original CS 340 Grazioso
+Salvare dashboard and its supporting CRUD module. It explains the original
+functionality, identifies opportunities for improvement, and discusses
+the enhancement plan across software design and engineering, algorithms
+and data structures, and databases.
+
+[Watch the Code Review Video](./code%20review.mp4)
+
 ---
 
 # Explore the Portfolio
