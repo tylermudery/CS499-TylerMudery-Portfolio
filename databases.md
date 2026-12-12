@@ -61,7 +61,7 @@ The normal view uses database-backed paging and full-profile chart counts. Neare
 
 ### Automated and Manual Testing
 
-The automated suite passed all **70 tests**.
+The automated suite passed all 70 tests.
 
 Manual browser checks passed for:
 
@@ -97,7 +97,7 @@ For the first All Animals page, the explicit sorting stage was also eliminated.
 
 The results revealed limitations as well as improvements.
 
-The last All Animals page fetched only four documents but examined **10,000 index keys** to skip earlier entries. This demonstrates a remaining cost of offset pagination.
+The last All Animals page fetched only four documents but examined 10,000 index keys to skip earlier entries. This demonstrates a remaining cost of offset pagination.
 
 Rescue-profile queries still required a sorting stage, although they sorted much smaller matching datasets.
 
